@@ -1,9 +1,10 @@
 <!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>ロボのくらし | きんぎょすくい と おかいもの</title>
 <style>
-*{touch-action:none;user-select:none;box-sizing:border-box}body{margin:0;overflow:hidden;background:#79dbff;color:white;font:bold clamp(13px,2vw,19px) system-ui}canvas{display:block}header,footer,#msg{position:fixed;display:flex;align-items:center;gap:10px}header,footer{left:3%;right:3%;justify-content:space-between}header{top:4%}footer{bottom:5%}aside,#msg,button{background:#112e50ed;border-radius:22px;padding:10px 16px;box-shadow:0 4px #08274955}small{display:block;font-size:11px;letter-spacing:2px;color:#85edea}#msg{top:20%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff9df;color:#123451}button{font:inherit;color:white;cursor:pointer;border:2px solid #fffc;padding:0;width:var(--d);height:var(--d);border-radius:50%;line-height:1.1}b{display:block;font-size:1.35em}button:active{transform:scale(.9)}nav{display:grid;grid-template-columns:repeat(3,var(--d));grid-template-rows:repeat(3,var(--d));align-items:center;justify-items:center}nav button{font-size:1.2em}nav+nav button{font-size:calc(var(--d)*.19);width:116%;height:116%}body{--d:clamp(41px,8.5vmin,70px)}#home{width:auto;height:auto;padding:8px 12px;border-radius:20px;font-size:13px}#goal{flex:1;text-align:center}#msg:empty{display:none}@media(max-width:600px){aside{padding:8px}small{letter-spacing:0}header{gap:4px}#home{padding:6px}}
+*{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}body{margin:0;overflow:hidden;background:#79dbff;color:white;font:bold clamp(13px,2vw,19px) system-ui}canvas{display:block}header,footer,#msg{position:fixed;display:flex;align-items:center;gap:10px}header,footer{left:3%;right:3%;justify-content:space-between}header{top:4%}footer{bottom:5%}aside,#msg,button{background:#112e50ed;border-radius:22px;padding:10px 16px;box-shadow:0 4px #08274955}small{display:block;font-size:11px;letter-spacing:2px;color:#85edea}#msg{top:20%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff9df;color:#123451}button{font:inherit;color:white;cursor:pointer;border:2px solid #fffc;padding:0;width:var(--d);height:var(--d);border-radius:50%;line-height:1.1}b{display:block;font-size:1.35em}button:active{transform:scale(.9)}nav{display:grid;grid-template-columns:repeat(3,var(--d));grid-template-rows:repeat(3,var(--d));align-items:center;justify-items:center}nav button{font-size:1.2em}nav+nav button{font-size:calc(var(--d)*.19);width:116%;height:116%}body{--d:clamp(41px,8.5vmin,70px)}#home{width:auto;height:auto;padding:8px 12px;border-radius:20px;font-size:13px}#goal{flex:1;text-align:center}#msg:empty{display:none}@media(max-width:600px){aside{padding:8px}small{letter-spacing:0}header{gap:4px}#home{padding:6px}}
 #shooters{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:8px}#shooters[hidden]{display:none}#shooters button{border-radius:20px;width:clamp(52px,10vw,105px);height:clamp(50px,10vmin,84px);font-size:clamp(11px,1.7vw,18px);background:#c74213}#shooters button:nth-child(2){background:#128249}#shooters button:last-child{background:#006ec2}@media(max-width:480px){#shooters{bottom:calc(6% + 3.4 * var(--d))}}
 #fishBtn{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#00629c;width:clamp(102px,18vw,158px);height:auto;padding:7px 0;font-size:16px}#fishBtn:active{background:#008aab}@media(max-width:480px){#fishBtn{bottom:calc(6% + 3.4 * var(--d))}}#place{border-radius:18px;background:#af2351;width:auto;height:auto;padding:10px;font-size:14px}#shooters b,#fishBtn b{font-size:1.05em}@media(max-width:560px){#place{font-size:11px;padding:6px}header{font-size:11px}#goal{font-size:11px}}[hidden]{display:none!important}#carry{position:fixed;right:3%;top:max(15%,74px);display:flex;gap:7px}#carry button,#bag button{height:auto;width:auto;padding:9px 13px;background:#16628d;border-radius:16px;font-size:clamp(12px,1.9vw,18px)}#carry #useBtn{background:#c03b38}#carry #bagBtn{background:#904213}#bag{position:fixed;inset:0;z-index:5;background:#122b49ab;display:grid;place-items:center}#bag section{background:#fff2cb;color:#193754;border-radius:24px;text-align:center;padding:14px;width:min(90vw,580px)}#items{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}#items button{padding:6px;min-height:clamp(48px,15vh,86px)}#items b{font-size:1.08em}#items button:disabled{background:#d9d6c7;color:#54667c;box-shadow:none}#bag #closeBag{background:#ab3434}#msg{top:30%;pointer-events:none}@media(max-height:360px){#bag section{padding:6px}#carry{top:65px}#items{margin:6px 0}}
-#garageKey,#garage button{width:auto;height:auto;border-radius:16px;padding:10px 14px;font-size:clamp(12px,1.8vw,19px)}#garageKey{position:fixed;left:3%;top:max(15%,75px);background:#12604e}body.inbase>:not(canvas):not(#garage):not(#life){display:none!important}#garage{position:fixed;inset:0;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:3vh 0}#garage strong{font-size:clamp(20px,4vh,40px);letter-spacing:4px}#garage button.picked{background:#ffe276;color:#0a2642}#garage #go{background:#dd4637;padding-inline:28px}#panel{display:flex;gap:6px;justify-content:center;margin-bottom:10px}#garage main{text-align:center}@media(max-width:620px){#panel{display:grid;grid-template-columns:1fr 1fr}#garage button{padding:7px}#garageKey{padding:6px;top:68px}} #magic{position:fixed;left:3%;top:max(24%,124px);height:auto;width:auto;padding:10px;background:#62359a;border-radius:15px;font-size:14px}#garage strong{background:#112e50cc;border-radius:18px;font-size:clamp(14px,2.2vw,22px);padding:6px 15px;pointer-events:none}#garage main{width:95%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}#garage button{pointer-events:auto}#panel{display:flex;margin:0;gap:4px}#panel button{width:clamp(41px,6vw,65px);height:clamp(43px,7vw,65px);font-size:19px;padding:0}#garage #go{padding:15px}#go:disabled{opacity:.65}#carry #putAway{background:#126467}@media(max-width:620px){#garage main{flex-wrap:wrap;gap:8px}#garage #go{padding:10px}#magic{top:106px;font-size:11px;padding:7px}#carry button{padding:7px}#panel{order:3;width:100%}} #baseTop{display:flex;gap:10px;align-items:center}#garage #decor,#garage #doneRoom{background:#007666}#garage.editing main,#garage.editing #baseTop{display:none}#designer{position:absolute;inset:0;background:#05173236}#gridFloor{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;grid-template:repeat(4,1fr)/repeat(7,1fr)}#garage #gridFloor button{border:1px dashed #fff9;border-radius:6px;background:transparent;padding:0;box-shadow:none}#garage #gridFloor button.selected{border:4px solid #fc3;background:#ffe23730}#editTop,#catalog{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:6px;background:#102844f5;border-radius:18px;padding:7px;width:max-content;max-width:98vw}#editTop{top:1%;flex-wrap:wrap}#catalog{bottom:1%}#garage #catalog button{padding:5px 3px;width:clamp(56px,10vw,103px);font-size:clamp(12px,1.55vw,18px)}#catalog b{font-size:1.55em}#garage #catalog button.active{background:#ffda60;color:#182a43}#editTop button:disabled{opacity:.5}#hint{padding:0 8px;font-size:clamp(12px,1.65vw,19px)}@media(max-width:700px){#baseTop strong{display:none}#editTop{gap:3px;padding:3px}#hint{width:100%;text-align:center}#garage #catalog button{width:10.8vw;font-size:10px}#catalog{gap:2px}}@media(max-width:510px){#catalog{display:grid;grid-template-columns:repeat(4,1fr)}#garage #catalog button{width:21vw;font-size:12px}} #callBtn{position:fixed;left:3%;top:max(23%,121px);width:auto;height:auto;padding:10px;background:#a03967;font-size:14px}#magic{top:max(31%,170px)}#calls,#raceHUD{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center}#calls{background:#08203dad}#calls section{background:#fff4d1;padding:12px;border-radius:22px;text-align:center;color:#183c55}#calls button,#raceHUD button{width:auto;height:auto;padding:10px;font-size:clamp(13px,2.1vmin,19px);border-radius:16px}#cases button{display:block;width:100%;margin:5px auto;background:#116391}#cases button:last-child{background:#a02559}body.racing>:not(#raceHUD):not(canvas){display:none!important}#raceHUD{justify-content:space-between;flex-direction:column;padding:5vh 0}#raceKeys{width:92%;display:flex;gap:12px}#raceKeys button{padding:22px;font-size:22px}#raceKeys #gas{margin-left:auto;background:#c83c35}#backTown{position:absolute;right:3%;top:5%}#raceInfo{font-size:clamp(15px,3vw,28px)}@media(max-height:480px){#callBtn{top:112px;padding:6px}#magic{top:154px;padding:6px}#cases button{padding:7px}} body.indoors>:not(canvas):not(#insideUI){display:none!important}#insideUI{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 3vw}#insideUI section{display:flex;align-items:center;justify-content:space-between;pointer-events:none}#insideUI button{pointer-events:auto}#insideUI #roomX,#insideUI #outDoor{width:auto;height:auto;padding:14px;border-radius:18px;background:#067267}#insideUI #roomX:disabled{background:#486179}#roomPad{display:flex;gap:5px}#roomPad button{font-size:20px}#roomHint{font-size:clamp(12px,2vw,21px)}#guideTo{display:flex;gap:4px;justify-content:center;margin:7px auto}#guideTo button{background:#02756b}#calls section{max-height:96vh;overflow:auto;touch-action:pan-y}@media(max-height:430px){#calls section{padding:4px}#calls button,#cases button{padding:5px;margin:3px auto}} #guideTo{flex-wrap:wrap}#bag section{width:min(96vw,750px);max-height:95vh;overflow:auto}#items{grid-template-columns:repeat(3,1fr)}#items button{min-height:clamp(38px,11vh,70px);padding:3px;font-size:clamp(11px,1.8vw,17px)}#bag section,#bag button,#items,#items *{touch-action:pan-y}#pond{position:fixed;inset:0;z-index:20;background:#0e2854ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}#tank{width:min(92vw,146vh);height:auto;background:linear-gradient(#2ab8d5,#147cbd);border-radius:28px;box-shadow:0 0 0 6px #ffe6b8,0 0 0 11px #cc393b;margin:10px}#pond button{width:auto;height:auto;padding:10px 20px;margin:0 6px;border-radius:22px;background:#c03529}#fishCount{font-size:clamp(15px,3vw,25px)}@media(max-width:510px){#items{grid-template-columns:repeat(2,1fr)}#calls section{max-width:94vw}}@media(max-height:430px){#guideTo button{font-size:11px;padding:5px}#bag section{padding:7px}#items{margin:5px;gap:4px}#tank{width:min(85vw,132vh)}} </style>
+#garageKey,#garage button{width:auto;height:auto;border-radius:16px;padding:10px 14px;font-size:clamp(12px,1.8vw,19px)}#garageKey{position:fixed;left:3%;top:max(15%,75px);background:#12604e}body.inbase>:not(canvas):not(#garage):not(#life){display:none!important}#garage{position:fixed;inset:0;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:3vh 0}#garage strong{font-size:clamp(20px,4vh,40px);letter-spacing:4px}#garage button.picked{background:#ffe276;color:#0a2642}#garage #go{background:#dd4637;padding-inline:28px}#panel{display:flex;gap:6px;justify-content:center;margin-bottom:10px}#garage main{text-align:center}@media(max-width:620px){#panel{display:grid;grid-template-columns:1fr 1fr}#garage button{padding:7px}#garageKey{padding:6px;top:68px}} #magic{position:fixed;left:3%;top:max(24%,124px);height:auto;width:auto;padding:10px;background:#62359a;border-radius:15px;font-size:14px}#garage strong{background:#112e50cc;border-radius:18px;font-size:clamp(14px,2.2vw,22px);padding:6px 15px;pointer-events:none}#garage main{width:95%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}#garage button{pointer-events:auto}#panel{display:flex;margin:0;gap:4px}#panel button{width:clamp(41px,6vw,65px);height:clamp(43px,7vw,65px);font-size:19px;padding:0}#garage #go{padding:15px}#go:disabled{opacity:.65}#carry #putAway{background:#126467}@media(max-width:620px){#garage main{flex-wrap:wrap;gap:8px}#garage #go{padding:10px}#magic{top:106px;font-size:11px;padding:7px}#carry button{padding:7px}#panel{order:3;width:100%}} #baseTop{display:flex;gap:10px;align-items:center}#garage #decor,#garage #doneRoom{background:#007666}#garage.editing main,#garage.editing #baseTop{display:none}#designer{position:absolute;inset:0;background:#05173236}#gridFloor{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;grid-template:repeat(4,1fr)/repeat(7,1fr)}#garage #gridFloor button{border:1px dashed #fff9;border-radius:6px;background:transparent;padding:0;box-shadow:none}#garage #gridFloor button.selected{border:4px solid #fc3;background:#ffe23730}#editTop,#catalog{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:6px;background:#102844f5;border-radius:18px;padding:7px;width:max-content;max-width:98vw}#editTop{top:1%;flex-wrap:wrap}#catalog{bottom:1%}#garage #catalog button{padding:5px 3px;width:clamp(56px,10vw,103px);font-size:clamp(12px,1.55vw,18px)}#catalog b{font-size:1.55em}#garage #catalog button.active{background:#ffda60;color:#182a43}#editTop button:disabled{opacity:.5}#hint{padding:0 8px;font-size:clamp(12px,1.65vw,19px)}@media(max-width:700px){#baseTop strong{display:none}#editTop{gap:3px;padding:3px}#hint{width:100%;text-align:center}#garage #catalog button{width:10.8vw;font-size:10px}#catalog{gap:2px}}@media(max-width:510px){#catalog{display:grid;grid-template-columns:repeat(4,1fr)}#garage #catalog button{width:21vw;font-size:12px}} #callBtn{position:fixed;left:3%;top:max(23%,121px);width:auto;height:auto;padding:10px;background:#a03967;font-size:14px}#magic{top:max(31%,170px)}#calls,#raceHUD{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center}#calls{background:#08203dad}#calls section{background:#fff4d1;padding:12px;border-radius:22px;text-align:center;color:#183c55}#calls button,#raceHUD button{width:auto;height:auto;padding:10px;font-size:clamp(13px,2.1vmin,19px);border-radius:16px}#cases button{display:block;width:100%;margin:5px auto;background:#116391}#cases button:last-child{background:#a02559}body.racing>:not(#raceHUD):not(canvas){display:none!important}#raceHUD{justify-content:space-between;flex-direction:column;padding:5vh 0}#raceKeys{width:92%;display:flex;gap:12px}#raceKeys button{padding:22px;font-size:22px}#raceKeys #gas{margin-left:auto;background:#c83c35}#backTown{position:absolute;right:3%;top:5%}#raceInfo{font-size:clamp(15px,3vw,28px)}@media(max-height:480px){#callBtn{top:112px;padding:6px}#magic{top:154px;padding:6px}#cases button{padding:7px}} body.indoors>:not(canvas):not(#insideUI){display:none!important}#insideUI{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 3vw}#insideUI section{display:flex;align-items:center;justify-content:space-between;pointer-events:none}#insideUI button{pointer-events:auto}#insideUI #roomX,#insideUI #outDoor{width:auto;height:auto;padding:14px;border-radius:18px;background:#067267}#insideUI #roomX:disabled{background:#486179}#roomPad{display:flex;gap:5px}#roomPad button{font-size:20px}#roomHint{font-size:clamp(12px,2vw,21px)}#guideTo{display:flex;gap:4px;justify-content:center;margin:7px auto}#guideTo button{background:#02756b}#calls section{max-height:96vh;overflow:auto;touch-action:pan-y}@media(max-height:430px){#calls section{padding:4px}#calls button,#cases button{padding:5px;margin:3px auto}} #guideTo{flex-wrap:wrap}#bag section{width:min(96vw,750px);max-height:95vh;overflow:auto}#items{grid-template-columns:repeat(3,1fr)}#items button{min-height:clamp(38px,11vh,70px);padding:3px;font-size:clamp(11px,1.8vw,17px)}#bag section,#bag button,#items,#items *{touch-action:pan-y}#pond{position:fixed;inset:0;z-index:20;background:#0e2854ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}#tank{width:min(92vw,146vh);height:auto;background:linear-gradient(#2ab8d5,#147cbd);border-radius:28px;box-shadow:0 0 0 6px #ffe6b8,0 0 0 11px #cc393b;margin:10px}#pond button{width:auto;height:auto;padding:10px 20px;margin:0 6px;border-radius:22px;background:#c03529}#fishCount{font-size:clamp(15px,3vw,25px)}@media(max-width:510px){#items{grid-template-columns:repeat(2,1fr)}#calls section{max-width:94vw}}@media(max-height:430px){#guideTo button{font-size:11px;padding:5px}#bag section{padding:7px}#items{margin:5px;gap:4px}#tank{width:min(85vw,132vh)}} button[data-pad]{touch-action:none!important}button[data-pad].pressed{filter:brightness(1.45);box-shadow:inset 0 0 0 3px #ffe882}
+</style>
 <header><aside><small>ロボのくらし</small><span id=mode>パトカー</span></aside><aside id=goal></aside><button id=place>P おまつり</button><button id=home>いえへ</button></header><div id=msg></div>
 <footer><nav id=pad></nav><nav id=act></nav></footer><div id="pond" hidden><strong id="fishCount"></strong><canvas id="tank" width="800" height="380"></canvas><div><button id="retryFish">もういちど</button><button id="pondClose">おまつりへ</button></div></div><div id="insideUI" hidden><section><aside id="roomHint"></aside><button id="outDoor">そとへ</button></section><section><div id="roomPad"></div><button id="roomX"></button></section></div><button id="callBtn">M おしごと</button><div id="calls" hidden><section>のりかえて しゅつどう！<div id="cases"></div>みちあんない<div id="guideTo"></div><button id="freePlay">じゆうに あそぶ</button> <button id="cancelCall">とじる</button></section></div><div id="raceHUD" hidden><aside id="raceInfo"></aside><button id="backTown">まちへ</button><button id="again">もういちど</button><div id="raceKeys"><button id="leftR">◀</button><button id="rightR">▶</button><button id="gas">アクセル</button></div></div><button id="magic" hidden></button><button id="garageKey">G ひみつきち</button><div id="garage" hidden><div id="baseTop"><button id="zone">おへやへ</button><strong>ひみつきち</strong><button id="decor">🪑 かぐを おく</button></div><div id="designer" hidden><div id="gridFloor"></div><div id="editTop"><span id="hint"></span><button id="rotateItem">まわす</button><button id="removeItem">しまう</button><button id="doneRoom">できた！</button></div><div id="catalog"></div></div><main><div id="panel"></div><button id="living" hidden>X かぐを つかう</button><button id="leave">もどる</button> <button id="go">しゅつどう！</button></main></div><div id=carry><button id=putAway hidden>R しまう</button><button id=useBtn hidden></button><button id=bagBtn>I バッグ</button></div><div id=bag hidden><section>🎒 バッグ　<span id=tip></span><div id=items></div><button id=closeBag>とじる</button></section></div><button id="fishBtn" hidden><b>1 🐠</b>おさかな</button><div id="shooters"><button><b>1 🔥</b>ほのお</button><button><b>2 🍃</b>はっぱ</button><button><b>3 💧</b>みず</button></div>
 <script>
@@ -196,7 +197,75 @@ let sailing=false,depth=1,robot=false,built=false,water=false,found=false,vy=0,k
 const say=s=>{msg.textContent=s;notice=t+2}
 function beep(f=700,d=.15){try{ac??=new AudioContext;ac.resume();let o=ac.createOscillator(),v=ac.createGain();o.connect(v);v.connect(ac.destination);o.frequency.value=f;v.gain.value=.065;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch{}}
 let pos=hero.position
-function enter(w){sailing=false;flying=landing=false;alt=0;msg.textContent="";water=w;robot=false;vy=0;pos.set(0,0,w?12:24);hero.rotation.y=0;S.background=new T.Color(w?0x148dbe:0x8bdaff);S.fog=new T.Fog(S.background,17,w?44:78);sea.visible=w;town.visible=!w}
+// Keep independent owners for each direction, including simultaneous fingers.
+let walkTo=null, roomTarget=null
+const heldPad=new Map(),keyboardHeld=new Set(),padButtons=new Set()
+function syncPad(){
+ keys={}
+ for(const k of keyboardHeld)keys[k]=1
+ const active=new Set(heldPad.values())
+ for(const b of active)keys[b.dataset.pad]=1
+ for(const b of padButtons)b.classList.toggle('pressed',active.has(b))
+}
+function resetInput(){
+ heldPad.clear();keyboardHeld.clear();walkTo=null;roomTarget=null;syncPad()
+}
+function pressPad(id,b){
+ const k=b.dataset.pad
+ if(k.startsWith('Arrow')){
+  heldPad.set(id,b);walkTo=null;roomTarget=null;syncPad()
+ }else action(k)
+}
+function slidePad(id,x,y){
+ const b=heldPad.get(id)
+ if(!b)return
+ const over=document.elementFromPoint(x,y)?.closest('button[data-pad]')
+ if(over===b)return
+ if(over&&over.parentElement===b.parentElement&&over.dataset.pad.startsWith('Arrow')){
+  heldPad.set(id,over);syncPad();return
+ }
+ const r=b.getBoundingClientRect(),gap=12
+ if(x<r.left-gap||x>r.right+gap||y<r.top-gap||y>r.bottom+gap){
+  heldPad.delete(id);syncPad()
+ }
+}
+function bindPad(b,k){
+ b.dataset.pad=k;padButtons.add(b)
+ // Touch identifiers survive drags outside the original button on mobile Safari.
+ b.addEventListener('touchstart',e=>{
+  if(e.cancelable)e.preventDefault()
+  for(const t of e.changedTouches)pressPad('t'+t.identifier,b)
+ },{passive:false})
+ b.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||e.button!==0)return
+  e.preventDefault()
+  try{b.setPointerCapture(e.pointerId)}catch{}
+  pressPad('p'+e.pointerId,b)
+ })
+}
+function checkTouches(e){
+ const ids=new Set(Array.from(e.touches,t=>'t'+t.identifier))
+ let changed=false
+ for(const id of heldPad.keys())if(id[0]==='t'&&!ids.has(id)){heldPad.delete(id);changed=true}
+ if(changed)syncPad()
+}
+for(const name of ['touchstart','touchend','touchcancel','touchmove'])
+ window.addEventListener(name,checkTouches,{capture:true,passive:true})
+window.addEventListener('touchmove',e=>{
+ for(const t of e.changedTouches)slidePad('t'+t.identifier,t.clientX,t.clientY)
+},{capture:true,passive:true})
+function endPad(e){if(heldPad.delete('p'+e.pointerId))syncPad()}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(name,endPad,true)
+window.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch')return
+ if(!e.buttons)endPad(e);else slidePad('p'+e.pointerId,e.clientX,e.clientY)
+},true)
+for(const name of ['blur','pagehide','pageshow','orientationchange'])window.addEventListener(name,resetInput)
+document.addEventListener('visibilitychange',resetInput)
+for(const name of ['contextmenu','selectstart','dragstart'])
+ document.addEventListener(name,e=>{e.preventDefault();if(name==='contextmenu')resetInput()},true)
+
+function enter(w){resetInput();sailing=false;flying=landing=false;alt=0;msg.textContent="";water=w;robot=false;vy=0;pos.set(0,0,w?12:24);hero.rotation.y=0;S.background=new T.Color(w?0x148dbe:0x8bdaff);S.fog=new T.Fog(S.background,17,w?44:78);sea.visible=w;town.visible=!w}
 enter(false);home.onclick=()=>{if(festive)toggleFair();enter(false)}
 function action(k){if(popLife.open)return;
 if(hunting){if(k==='j'||k==='escape'||k==='y')toggleHunt();else huntKey(k);return}
@@ -251,14 +320,21 @@ if(water&&k=='a'){robot=!robot;hero.scale.y=.48;beep(robot?960:420);say(robot?'�
 if(water&&k=='b'){depth=depth>2?.2:3;beep(depth>2?680:280)}if(water&&k=='x'){flash=t+1;beep(300);say(found?'Y で まちへ':'あかい はこを さがそう！')}}
 for(let [k,label,n,c] of [['ArrowUp','▲',2],['ArrowLeft','◀',4],['ArrowRight','▶',6],['ArrowDown','▼',8],['x','サイレン',2,'#1786cb'],['y','えらぶ',4,'#008d82'],['a','へんしん',6,'#ee494a'],['b','ジャンプ',8,'#a96213']]){
 let el=document.createElement('button');(c?act:pad).append(el);el.id='key'+k;el.innerHTML=c?'<b>'+k.toUpperCase()+'</b>'+label:label;el.style.gridArea=Math.ceil(n/3)+'/'+((n-1)%3+1);if(c)el.style.background=c
-el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys[k]=1;action(k)};el.onlostpointercapture=()=>keys[k]=0}
-onkeydown=e=>{if(popLife.open)return;if(e.key==='Enter'&&base)e.preventDefault();if(!e.repeat)action(e.key.toLowerCase());keys[e.key]=1};onkeyup=e=>keys[e.key]=0;onblur=()=>keys={}
+bindPad(el,k)}
+onkeydown=e=>{
+ if(popLife.open)return
+ if(e.key.startsWith('Arrow')||e.key==='Enter'&&base)e.preventDefault()
+ if(e.repeat)return
+ if(e.key.startsWith('Arrow')){keyboardHeld.add(e.key);syncPad()}
+ else action(e.key.toLowerCase())
+}
+onkeyup=e=>{keyboardHeld.delete(e.key);syncPad()}
 let festive=false,coins=500,back=null
 const fair=group(S),shops=[],tokens=[],red=0xe73327,roof=0x193454
 fair.visible=false
 const place=document.getElementById('place')
 function toggleFair(){if(sailing)return;
- keys={};msg.textContent=''
+ resetInput();msg.textContent=''
  for(let q of shots)q.ball.removeFromParent()
  shots.length=0
  if(!festive){
@@ -537,7 +613,7 @@ for(let i=0;i<6;i++){
  if(i===5){shape(a,W,0,1.12,0,.035,2.24,.035);orb(a,0xfe3153,0,3,0,.8,1,.8);orb(a,W,.32,3.4,-.61,.13,.2,.11)}
  }
 }
-function closeBag(){bag.hidden=true;keys={}}
+function closeBag(){bag.hidden=true;resetInput()}
 function stash(){held=-1;portrait=0;bite=-1;bot.rotation.y=0}
 function equip(i){
  if(!stock[i].length||water||flying)return
@@ -548,7 +624,7 @@ function equip(i){
 function openBag(){
  if(!bag.hidden)return closeBag()
  if(bite>=0)return
- keys={};bag.hidden=false;items.replaceChildren()
+ resetInput();bag.hidden=false;items.replaceChildren()
  document.querySelector('#tip').textContent=water||flying?'まちで てに もてるよ':stock.some(a=>a.length)?'えらんで てに もとう！':'おまつりの やたいで かおう！'
  names.forEach((name,i)=>{
  let b=document.createElement('button'),a=stock[i]
@@ -853,10 +929,10 @@ drawRoom()
 el('rotateItem').onclick=()=>{if(picked>=0){slots[picked].r=(slots[picked].r+1)%4;rememberRoom()}}
 el('removeItem').onclick=()=>{if(picked>=0){slots[picked]=null;picked=-1;rememberRoom()}}
 function zone(home){
- keys={};walkTo=null;pilot.position.set(home?0:(job-3)*5,0,home?7.4:4)
+ resetInput();walkTo=null;pilot.position.set(home?0:(job-3)*5,0,home?7.4:4)
 }
 function editRoom(on){chosenStyle=0;
- keys={};walkTo=null;decorating=on;pilot.visible=!on;garage.classList.toggle('editing',on);el('designer').hidden=!on
+ resetInput();walkTo=null;decorating=on;pilot.visible=!on;garage.classList.toggle('editing',on);el('designer').hidden=!on
  picked=-1;drawRoom()
  if(!on)zone(true)
 }
@@ -874,7 +950,7 @@ function clearPath(x,z){
  return !pieces.some(a=>a&&Math.abs(x-a.position.x)<1.94&&Math.abs(z-a.position.z)<1.94)
 }
 
-let walkTo=null,stride=0
+let stride=0
 function walk(dt){homeZap.hidden=decorating;pcBtn.hidden=!atHome||!pcOn||decorating;
  el("living").hidden=decorating||pilot.position.z<6.45;
  if(decorating){showPlan();return}
@@ -907,7 +983,7 @@ function walk(dt){homeZap.hidden=decorating;pcBtn.hidden=!atHome||!pcOn||decorat
 }
 for(let id of ['ArrowLeft','ArrowUp','ArrowDown','ArrowRight']){
  const b=document.createElement('button');b.textContent={ArrowLeft:'◀',ArrowRight:'▶',ArrowUp:'▲',ArrowDown:'▼'}[id];b.id='walk'+id
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[id]=1};b.onlostpointercapture=()=>keys[id]=0
+ bindPad(b,id)
  document.querySelector('#panel').append(b)
 }
 garage.onpointerdown=e=>{
@@ -920,7 +996,7 @@ garage.onpointerdown=e=>{
 function visit(){
  if(decorating){editRoom(false);return}
  if(!bag.hidden)return
- base=!base;garage.hidden=!base;keys={};document.body.classList.toggle('inbase',base)
+ base=!base;garage.hidden=!base;resetInput();document.body.classList.toggle('inbase',base)
  if(!base&&atHome){switchHome(false);pos.set(76,0,18.3);hero.rotation.y=Math.PI}
  if(!base&&fromDoor){fromDoor=false;pos.set(-33,0,18.3);hero.rotation.y=Math.PI}
  if(base){walkTo=null;if(atHome){zone(true);if(clearPath(0,16.75))pilot.position.z=16.75}else pilot.position.set((job-3)*5,0,4);walk(0)}
@@ -1017,7 +1093,7 @@ function startCall(i){hasKit=false;
 }
 function callMenu(){
  if(base||water||flying||festive||!bag.hidden||racing)return
- calls.hidden=!calls.hidden;keys={}
+ calls.hidden=!calls.hidden;resetInput()
 }
 callBtn.onclick=callMenu
 function takeCall(i){navSite=-1;
@@ -1139,14 +1215,14 @@ const padsRace=Array.from({length:8},(_,i)=>{
  return {a,m,lane}
 })
 function startRace(){
- racing=true;finished=false;keys={};raceTime=-2.5;meters=rival=turbo=0;side=-2
+ racing=true;finished=false;resetInput();raceTime=-2.5;meters=rival=turbo=0;side=-2
  raceHUD.hidden=false;document.body.classList.add('racing')
  el('again').hidden=true;el('raceKeys').hidden=false
 }
-function endRace(){racing=false;keys={};raceHUD.hidden=true;document.body.classList.remove('racing');enter(false)}
+function endRace(){racing=false;resetInput();raceHUD.hidden=true;document.body.classList.remove('racing');enter(false)}
 el('backTown').onclick=endRace;el('again').onclick=startRace
 for(let [id,key] of [['leftR','ArrowLeft'],['rightR','ArrowRight'],['gas','ArrowUp']]){
- let a=el(id);a.onpointerdown=e=>{a.setPointerCapture(e.pointerId);keys[key]=1};a.onlostpointercapture=()=>keys[key]=0
+ let a=el(id);bindPad(a,key)
 }
 function raceFrame(dt){
  if(!finished)raceTime+=dt
@@ -1246,12 +1322,12 @@ flag.rotation.z=Math.PI
 const roomPad=el('roomPad')
 for(let id of ['ArrowLeft','ArrowUp','ArrowDown','ArrowRight']){
  const b=el('walk'+id).cloneNode(true);b.id='room'+id
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[id]=1};b.onlostpointercapture=()=>keys[id]=0
+ bindPad(b,id)
  roomPad.append(b)
 }
-let roomTarget=null,readyRoom=false
+let readyRoom=false
 function openDoor(i){
- navSite=-1;keys={};atScene=false
+ navSite=-1;resetInput();atScene=false
  if(i===5){switchHome(true);visit();return}
  if(i===10){}else if(i===9)startLift();else if(i>5)return boutique(i)
  if(i===2){fromDoor=true;visit();return}
@@ -1262,7 +1338,7 @@ function openDoor(i){
 }
 function leaveRoom(){if(inside===9)endLift();
  pos.set(sites[inside][0],0,sites[inside][1]+1.6);hero.rotation.y=Math.PI
- inside=-1;keys={};el('insideUI').hidden=true;document.body.classList.remove('indoors')
+ inside=-1;resetInput();el('insideUI').hidden=true;document.body.classList.remove('indoors')
 }
 function roomAction(){if(inside===10)return exhibit();if(inside===9)return ride();
  if(inside>=3)return pay()
@@ -1315,7 +1391,7 @@ function indoorFrame(dt){if(inside===9)return liftFrame(dt);
  R.render(interior,roomCam)
 }
 sites.forEach(([x,z,name],i)=>{
- let b=document.createElement('button');b.textContent=name;b.onclick=()=>{navSite=i;calls.hidden=true;keys={};say(name+' へ いこう！')}
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>{navSite=i;calls.hidden=true;resetInput();say(name+' へ いこう！')}
  el('guideTo').append(b)
 })
 function doorFrame(){
@@ -1428,11 +1504,11 @@ for(let z of [24,29,34]){
 const tank=el('tank'),pen=tank.getContext('2d')
 let shoal=[],net=null,caught=0,swimming=false,pondT=0
 function pondStart(){
- keys={};swimming=true;el('pond').hidden=false;net=null;caught=0;pondT=0
+ resetInput();swimming=true;el('pond').hidden=false;net=null;caught=0;pondT=0
  shoal=Array.from({length:10},(_,i)=>({x:88+i%5*153,y:96+Math.floor(i/5)*185,v:(i%2?1:-1)*(42+i*5),c:['#ff472c','#ffb710','#22486e','#f3386e'][i%4]}))
  pondDraw(0)
 }
-function pondClose(){swimming=false;el('pond').hidden=true;keys={};msg.textContent=''}
+function pondClose(){swimming=false;el('pond').hidden=true;resetInput();msg.textContent=''}
 el('pondClose').onclick=pondClose;el('retryFish').onclick=pondStart
 tank.onpointerdown=e=>{
  if(caught>=3)return
@@ -1573,7 +1649,7 @@ let chosenStyle=0,collection={skins:[],books:[0],book:-1}
 try{Object.assign(collection,JSON.parse(localStorage.getItem('bay-life2')))}catch{}
 function persistLife(){try{localStorage.setItem('bay-life2',JSON.stringify(collection))}catch{}}
 function popup(title,msg,opts=[],art='',color='#086155'){
- keys={};popLife.className='';popLife.replaceChildren();popLife.style.setProperty('--theme',color)
+ resetInput();popLife.className='';popLife.replaceChildren();popLife.style.setProperty('--theme',color)
  const add=(tag,txt)=>{let node=document.createElement(tag);node.textContent=txt;popLife.append(node);return node}
  add('h2',title);if(art)add('big',art);add('p',msg)
  for(let [txt,fn] of [...opts,['とじる',()=>popLife.close()]])add('button',txt).onclick=()=>{beep(650);fn()}
@@ -1739,7 +1815,7 @@ function endLift(){
 }
 function ride(){
  if(direction)return
- direction=level?-1:1;keys={};beep(680);guest.position.set(0,0,0)
+ direction=level?-1:1;resetInput();beep(680);guest.position.set(0,0,0)
 }
 function liftFrame(dt){
  if(direction){
@@ -1846,7 +1922,7 @@ function zap(){
 }
 const portBtn=newKey(document.body,'boardShip','🚢 ふねに のる',boardShip)
 portBtn.hidden=true
-newKey(el('guideTo'),'toPier','⚓ みなと',()=>{calls.hidden=true;navSite=-1;enter(false);pos.z=-30;keys={};say('ふねに のる？　Y で せんすいかん')})
+newKey(el('guideTo'),'toPier','⚓ みなと',()=>{calls.hidden=true;navSite=-1;enter(false);pos.z=-30;resetInput();say('ふねに のる？　Y で せんすいかん')})
 const ocean=new T.Scene(),ship=group(ocean),hull=group(ship),captain=group(ship),rings=[]
 ocean.background=new T.Color(0xb2ebff);ocean.fog=new T.Fog(ocean.background,24,66)
 ocean.add(new T.HemisphereLight(0xffffff,0x9aceff,2))
@@ -1887,14 +1963,14 @@ for(let z of [10,0,-10,-20,-30]){
 let sailBot=false,sailTime=0,boostTill=0
 function boardShip(){
  if(!coast()||water||flying||base||festive||inside>=0)return
- keys={};sailing=true;sailBot=false;boostTill=sailTime=0;ship.position.set(0,0,21);ship.rotation.y=0;ship.scale.y=1
+ resetInput();sailing=true;sailBot=false;boostTill=sailTime=0;ship.position.set(0,0,21);ship.rotation.y=0;ship.scale.y=1
  rings.forEach(r=>r.visible=true);document.body.classList.add('sailing');beep(540)
 }
 function sailKey(k){
  if(k==='a'){sailBot=!sailBot;ship.scale.y=.45;beep(sailBot?980:400)}
  if(k==='b')boostTill=sailTime+1.6
  if(k==='x'){beep(196,.45);setTimeout(()=>beep(262,.5),220)}
- if(k==='y'||k==='escape'){sailing=false;document.body.classList.remove('sailing');keys={};beep(440)}
+ if(k==='y'||k==='escape'){sailing=false;document.body.classList.remove('sailing');resetInput();beep(440)}
 }
 function sailFrame(dt){
  sailTime+=dt;let p=ship.position,x=(keys.ArrowRight||0)-(keys.ArrowLeft||0),z=(keys.ArrowDown||0)-(keys.ArrowUp||0)
@@ -2011,7 +2087,7 @@ function resetHunt(){
 resetHunt()
 function toggleHunt(){
  if(base||inside>=0||sailing||racing||swimming||!bag.hidden||!calls.hidden||popLife.open)return
- hunting=!hunting;keys={};msg.textContent='';document.body.classList.toggle('hunt',hunting)
+ hunting=!hunting;resetInput();msg.textContent='';document.body.classList.toggle('hunt',hunting)
  compass.textContent=hunting?'J まちへ もどる':'J 🗝 たからさがし'
  if(hunting&&huntDone)resetHunt()
  beep(780)
